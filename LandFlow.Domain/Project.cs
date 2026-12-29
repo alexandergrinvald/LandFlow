@@ -34,7 +34,7 @@ public sealed class Project
 
         if (_parcels.Any(p => p.CadastralNumber == parcel.CadastralNumber))
         {
-            throw new InvalidOperationException(
+            throw new DuplicateCadastralNumberException(
                 $"Parcel with cadastral number '{parcel.CadastralNumber}' already exists in project '{Id}'.");
         }
 

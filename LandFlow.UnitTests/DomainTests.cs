@@ -54,7 +54,7 @@ public sealed class DomainTests
 
         // Assert
         Assert.Single(project.Parcels);
-        Assert.Throws<InvalidOperationException>(() => project.AddParcel(parcel2));
+        Assert.Throws<DuplicateCadastralNumberException>(() => project.AddParcel(parcel2));
         Assert.Single(project.Parcels);
     }
 }
